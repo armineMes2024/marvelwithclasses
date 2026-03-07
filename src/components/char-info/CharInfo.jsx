@@ -6,6 +6,7 @@ import Skeleton from "../skeleton/Skeleton";
 
 import "./charInfo.scss";
 
+
 export default class CharInfo extends Component {
   state = {
     char: null,
@@ -95,15 +96,16 @@ const View = ({ char }) => {
       <div className="char__comics">Comics:</div>
       <ul className="char__comics-list">
         {
-          comics.map(comic => {
+          comics.map((comic,i) => {
             return (
-              <li className="char__comics-item">
+              <li className="char__comics-item" key={i} >
                 {comic}
               </li>
             );
           })
         }
       </ul>
+     
     </Fragment>
   );
 }

@@ -22,7 +22,13 @@ export default class Service {
     const res = await this.getResource(`${this.#API_URL}/characters/${id}/?apikey=${this.#API_KEY}`);
     return this.transformCharacter(res.data.results[0]);
   }
-
+// **Новый метод для поиска по имени**
+  getCharacterByName = async (name) => {
+    const res = await this.getResource(`${this.#API_URL}/characters?name=${encodeURIComponent(name)}&apikey=${this.#API_KEY}`);
+    const char = res.data.results[0];
+    return char ? this.transformCharacter(char) : null;
+  };
+  // ////////////
   transformCharacter = (char) => {
     return {
       id: char.id,
