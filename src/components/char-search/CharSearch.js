@@ -20,7 +20,8 @@ export default class CharSearch extends Component {
       error: false,
       found: false,
       notFound: false,
-      char: null
+      char: null,
+      modalOpen: false
     });
   };
 
@@ -75,7 +76,7 @@ export default class CharSearch extends Component {
               There is! Visit {char.name} page?
               <button
                 className="button button__secondary"
-                onClick={() => this.props.onSelect(char.id)}
+                onClick={() => this.setState({ modalOpen: true })}
                 type="button"
               >
                 <div className="inner">TO PAGE</div>
@@ -85,6 +86,28 @@ export default class CharSearch extends Component {
 
           {notFound && <div className="char__search-error">The character was not found. Check the name and try again</div>}
         </form>
+        {this.state.modalOpen && this.state.char && (
+          <div className="char-modal">
+            <div className="char-modal__content">
+
+              <button
+                className="char-modal__close"
+                onClick={() => this.setState({ modalOpen: false })}
+              >
+                ✖
+              </button>
+
+              <img src={this.state.char.thumbnail} alt={this.state.char.name} />
+
+              <h2>{this.state.char.name}</h2>
+
+              <p>
+                {this.state.char.description || "No description available"}
+              </p>
+
+            </div>
+          </div>
+        )}
       </div>
     );
   }
