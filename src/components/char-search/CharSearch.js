@@ -1,4 +1,4 @@
-// CharSearch.js
+
 import { Component } from "react";
 import Service from "../../services/service";
 import "./charSearch.scss";
